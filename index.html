@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1015 home1</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top-nav">
+    <nav>
+      <a href="index.html">HOME</a>
+      <a href="news.html">NEWS</a>
+      <a href="menus.html">MENUS</a>
+    </nav>
+  </header>
+
+  <main id="home" class="page-content">
+    <div class="hero-box">
+      <img src="image/images.jpg" alt="" class="apple-main" />
+    </div>
+
+    <div class="left-controls">
+      <img src="image/images.jpg" alt="" class="apple-thumb" />
+      <button type="button" id="toggle-btn" class="action-btn">點我收回</button>
+    </div>
+
+    <div id="text-area" class="text-area">
+      <section id="news" class="dark-panel">
+        <p>
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Amet totam eos laborum dolore doloremque dolores culpa ipsum magni laudantium quae sit magnam. Non quis porro veniam aperiam excepteur do accusantium accusantium aperiam culpa non consequat eaque sint unde est eiusmod. Omnis omnis nisi mollit eos doloremque nulla inventore aute aspernatur amet est dolore quis veniam tempora quaerat vitae. Dolores error laborum quisquam aute tempora voluptatem eiusmod elit sint natus dolor natus.
+        </p>
+      </section>
+
+      <section id="menus" class="light-panel">
+        <p>
+          Quasi lorem eiusmod incididunt id quis labore tempora in cillum. Quisquam consectetur nulla totam aut tempora incidunt excepteur aute voluptas sequi consequat. Et veritatis ipsa nostrud sint perspiciatis eius illo proident nostrud lorem. 
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const toggleBtn = document.getElementById('toggle-btn');
+    const textArea = document.getElementById('text-area');
+
+    toggleBtn.addEventListener('click', () => {
+      const isCollapsed = textArea.classList.toggle('collapsed');
+      toggleBtn.textContent = isCollapsed ? '點我展開' : '點我收回';
+    });
+  </script>
+</body>
+</html>

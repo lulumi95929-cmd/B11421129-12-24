@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MENUS - 品項介紹</title>
+  <link rel="stylesheet" href="menus.css" />
+</head>
+<body>
+  <header class="top-nav">
+    <nav>
+      <a href="index.html">HOME</a>
+      <a href="news.html">NEWS</a>
+      <a href="menus.html" class="active">MENUS</a>
+    </nav>
+  </header>
+
+  <main class="menu-container">
+    <section class="menu-header">
+      <h1>精選品項介紹</h1>
+      <p>從招牌主餐到清爽甜點，看看今天想吃什麼吧！</p>
+
+      <div class="filter-buttons">
+        <button type="button" class="filter-btn active" data-category="all">全部</button>
+        <button type="button" class="filter-btn" data-category="main">主餐</button>
+        <button type="button" class="filter-btn" data-category="dessert">甜點</button>
+        <button type="button" class="filter-btn" data-category="drink">飲品</button>
+      </div>
+    </section>
+
+    <section class="menu-grid">
+      <!-- 品項 1 -->
+      <article class="menu-card" data-category="main">
+        <div class="card-icon">🍔</div>
+        <h2>經典雙層漢堡</h2>
+        <p class="desc">現煎多汁肉排搭配香濃起司、脆口生菜與特調醬汁，就是會偷偷跑掉的那一顆。</p>
+        <div class="card-footer">
+          <span class="price">$160</span>
+          <span class="tag">主餐</span>
+        </div>
+      </article>
+
+      <!-- 品項 2 -->
+      <article class="menu-card" data-category="dessert">
+        <div class="card-icon">🍎</div>
+        <h2>焦糖蘋果派</h2>
+        <p class="desc">外層酥脆金黃，內餡包入肉桂焦糖燉蘋果丁，酸甜濃郁的招牌滋味。</p>
+        <div class="card-footer">
+          <span class="price">$95</span>
+          <span class="tag">甜點</span>
+        </div>
+      </article>
+
+      <!-- 品項 3 -->
+      <article class="menu-card" data-category="main">
+        <div class="card-icon">🍟</div>
+        <h2>黃金脆皮薯條</h2>
+        <p class="desc">高溫現炸至金黃酥脆，撒上細緻海鹽，單吃或配漢堡都非常對味。</p>
+        <div class="card-footer">
+          <span class="price">$65</span>
+          <span class="tag">主餐</span>
+        </div>
+      </article>
+
+      <!-- 品項 4 -->
+      <article class="menu-card" data-category="drink">
+        <div class="card-icon">🥤</div>
+        <h2>蘋果氣泡蘇打</h2>
+        <p class="desc">新鮮蘋果汁結合冰涼氣泡水與薄荷葉，清爽解膩、入口回甘。</p>
+        <div class="card-footer">
+          <span class="price">$75</span>
+          <span class="tag">飲品</span>
+        </div>
+      </article>
+
+      <!-- 品項 5 -->
+      <article class="menu-card" data-category="dessert">
+        <div class="card-icon">🍦</div>
+        <h2>香草蘋果聖代</h2>
+        <p class="desc">綿密香草冰淇淋淋上溫熱蘋果果醬與堅果碎，冷熱交織的雙重享受。</p>
+        <div class="card-footer">
+          <span class="price">$110</span>
+          <span class="tag">甜點</span>
+        </div>
+      </article>
+
+      <!-- 品項 6 -->
+      <article class="menu-card" data-category="drink">
+        <div class="card-icon">☕</div>
+        <h2>冰美式黑咖啡</h2>
+        <p class="desc">中深焙咖啡豆萃取出堅果與可可香氣，搭配甜點最剛好的俐落口感。</p>
+        <div class="card-footer">
+          <span class="price">$80</span>
+          <span class="tag">飲品</span>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const menuCards = document.querySelectorAll('.menu-card');
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const selected = btn.dataset.category;
+        menuCards.forEach((card) => {
+          if (selected === 'all' || card.dataset.category === selected) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEWS - 抓漢堡小遊戲</title>
+  <link rel="stylesheet" href="news.css" />
+</head>
+<body>
+  <header class="top-nav">
+    <nav>
+      <a href="index.html">HOME</a>
+      <a href="news.html" class="active">NEWS</a>
+      <a href="index.html#menus">MENUS</a>
+    </nav>
+  </header>
+
+  <main class="game-wrapper">
+    <!-- 豐富動態背景裝飾 -->
+    <div class="bg-decor">
+      <span class="bubble b1"></span>
+      <span class="bubble b2"></span>
+      <span class="bubble b3"></span>
+      <span class="bubble b4"></span>
+      <span class="bubble b5"></span>
+    </div>
+
+    <div class="hud">
+      <h1>抓到這顆漢堡！</h1>
+      <div class="stats">
+        <span>得分：<strong id="score">0</strong></span>
+        <span>連擊速度：<strong id="speed-text">一般</strong></span>
+      </div>
+      <p class="hint">點擊漢堡，它就會馬上溜到別的地方～</p>
+      <button type="button" id="reset-btn" class="reset-btn">重新計分</button>
+    </div>
+
+    <div id="game-area" class="game-area">
+      <button type="button" id="burger" class="burger" aria-label="漢堡">
+        🍔
+      </button>
+    </div>
+  </main>
+
+  <script>
+    const gameArea = document.getElementById('game-area');
+    const burger = document.getElementById('burger');
+    const scoreEl = document.getElementById('score');
+    const speedTextEl = document.getElementById('speed-text');
+    const resetBtn = document.getElementById('reset-btn');
+
+    let score = 0;
+
+    function moveBurger() {
+      const areaRect = gameArea.getBoundingClientRect();
+      const burgerSize = burger.offsetWidth || 84;
+      const padding = 16;
+
+      const maxX = Math.max(padding, areaRect.width - burgerSize - padding);
+      const maxY = Math.max(padding, areaRect.height - burgerSize - padding);
+
+      const randomX = Math.floor(Math.random() * (maxX - padding)) + padding;
+      const randomY = Math.floor(Math.random() * (maxY - padding)) + padding;
+
+      // 隨機微調旋轉角度，讓移動更生動
+      const randomRotate = Math.floor(Math.random() * 40) - 20;
+
+      burger.style.left = `${randomX}px`;
+      burger.style.top = `${randomY}px`;
+      burger.style.transform = `rotate(${randomRotate}deg)`;
+    }
+
+    function updateSpeedLabel() {
+      if (score >= 15) {
+        speedTextEl.textContent = '超快！';
+        burger.style.fontSize = '52px';
+      } else if (score >= 8) {
+        speedTextEl.textContent = '變快囉';
+        burger.style.fontSize = '62px';
+      } else {
+        speedTextEl.textContent = '一般';
+        burger.style.fontSize = '72px';
+      }
+    }
+
+    burger.addEventListener('click', () => {
+      score += 1;
+      scoreEl.textContent = score;
+      updateSpeedLabel();
+
+      // 短暫縮放回饋
+      burger.classList.remove('pop');
+      void burger.offsetWidth;
+      burger.classList.add('pop');
+
+      moveBurger();
+    });
+
+    resetBtn.addEventListener('click', () => {
+      score = 0;
+      scoreEl.textContent = score;
+      updateSpeedLabel();
+      moveBurger();
+    });
+
+    // 載入與視窗縮放時確保漢堡在範圍內
+    window.addEventListener('load', moveBurger);
+    window.addEventListener('resize', moveBurger);
+  </script>
+</body>
+</html>
